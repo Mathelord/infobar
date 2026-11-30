@@ -304,8 +304,7 @@ static NSString *IBDuration(NSTimeInterval t) {
 
 	NSMutableParagraphStyle *para = [NSMutableParagraphStyle new];
 	para.lineSpacing = list ? 2 : 0;
-	// If the row doesn't fit on screen, wrap between modules
-	para.lineBreakMode = NSLineBreakByWordWrapping;
+	para.lineBreakMode = list ? NSLineBreakByWordWrapping : NSLineBreakByClipping;
 	[out addAttribute:NSParagraphStyleAttributeName value:para range:NSMakeRange(0, out.length)];
 	return out;
 }

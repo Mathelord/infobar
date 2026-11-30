@@ -2,6 +2,12 @@
 "The pin locks the bar in place so it can't be moved anymore. The arrow next to it collapses and expands the bar. Double tap switches between row and list." = "핀은 바를 제자리에 고정하여 더 이상 움직일 수 없게 합니다. 옆의 화살표는 바를 접거나 펼칩니다. 두 번 탭하면 가로 배열과 목록이 전환됩니다.";
 "Enabled" = "사용";
 "Pinned (lock position)" = "고정됨(위치 잠금)";
+"Growth direction" = "확장 방향";
+"Automatic" = "자동";
+"Right" = "오른쪽";
+"Left" = "왼쪽";
+"Both sides" = "양쪽";
+"Apply growth without pinning" = "고정하지 않아도 확장 방향 적용";
 "Show pin button" = "핀 버튼 표시";
 "Show collapse button" = "접기 버튼 표시";
 "Collapsed" = "접힘";
@@ -58,7 +64,7 @@
 "Free storage" = "남은 저장 공간";
 "Uptime since reboot" = "재부팅 후 가동 시간";
 "Thermal state" = "열 상태";
-"InfoBar 1.4.0 by mathelord" = "InfoBar 1.4.0 – mathelord 제작";
+"InfoBar 1.5.0 by mathelord" = "InfoBar 1.5.0 – mathelord 제작";
 "Reset all settings" = "모든 설정 초기화";
 "Source code on GitHub" = "GitHub 소스 코드";
 "InfoBar" = "InfoBar";

@@ -2,6 +2,12 @@
 "The pin locks the bar in place so it can't be moved anymore. The arrow next to it collapses and expands the bar. Double tap switches between row and list." = "El pin fija la barra para que ya no se pueda mover. La flecha de al lado la contrae y la expande. Un doble toque cambia entre fila y lista.";
 "Enabled" = "Activado";
 "Pinned (lock position)" = "Fijada (bloquear posición)";
+"Growth direction" = "Dirección de expansión";
+"Automatic" = "Automática";
+"Right" = "Derecha";
+"Left" = "Izquierda";
+"Both sides" = "Ambos lados";
+"Apply growth without pinning" = "Aplicar expansión sin fijar";
 "Show pin button" = "Mostrar botón de pin";
 "Show collapse button" = "Mostrar botón de contraer";
 "Collapsed" = "Contraída";
@@ -58,7 +64,7 @@
 "Free storage" = "Almacenamiento libre";
 "Uptime since reboot" = "Tiempo activo desde el reinicio";
 "Thermal state" = "Estado térmico";
-"InfoBar 1.4.0 by mathelord" = "InfoBar 1.4.0 por mathelord";
+"InfoBar 1.5.0 by mathelord" = "InfoBar 1.5.0 por mathelord";
 "Reset all settings" = "Restablecer todos los ajustes";
 "Source code on GitHub" = "Código fuente en GitHub";
 "InfoBar" = "InfoBar";

@@ -2,6 +2,12 @@
 "The pin locks the bar in place so it can't be moved anymore. The arrow next to it collapses and expands the bar. Double tap switches between row and list." = "L’épingle verrouille la barre pour qu’elle ne puisse plus être déplacée. La flèche à côté la réduit ou la développe. Un double appui bascule entre ligne et liste.";
 "Enabled" = "Activé";
 "Pinned (lock position)" = "Épinglée (verrouiller la position)";
+"Growth direction" = "Sens d’agrandissement";
+"Automatic" = "Automatique";
+"Right" = "Vers la droite";
+"Left" = "Vers la gauche";
+"Both sides" = "Des deux côtés";
+"Apply growth without pinning" = "Agrandir même sans épinglage";
 "Show pin button" = "Afficher le bouton d’épingle";
 "Show collapse button" = "Afficher le bouton de réduction";
 "Collapsed" = "Réduite";
@@ -58,7 +64,7 @@
 "Free storage" = "Stockage libre";
 "Uptime since reboot" = "Durée depuis le redémarrage";
 "Thermal state" = "État thermique";
-"InfoBar 1.4.0 by mathelord" = "InfoBar 1.4.0 par mathelord";
+"InfoBar 1.5.0 by mathelord" = "InfoBar 1.5.0 par mathelord";
 "Reset all settings" = "Réinitialiser tous les réglages";
 "Source code on GitHub" = "Code source sur GitHub";
 "InfoBar" = "InfoBar";

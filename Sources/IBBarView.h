@@ -15,9 +15,11 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, weak, nullable) id<IBBarViewDelegate> delegate;
 @property (nonatomic, getter=isPinned) BOOL pinned;
 @property (nonatomic, readonly, getter=isDragging) BOOL dragging;
+@property (nonatomic, readonly, getter=isSingleRow) BOOL singleRow;
 - (void)applyPrefs:(IBPrefs *)prefs;
 - (void)setText:(NSAttributedString *)text;
-// Size for the current text (within the maximum width)
+- (CGFloat)minimumWidth;
+// Row content uses its natural width. List content is constrained to maxWidth.
 - (CGSize)preferredSizeForMaxWidth:(CGFloat)maxWidth;
 @end
 

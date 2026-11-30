@@ -2,6 +2,12 @@
 "The pin locks the bar in place so it can't be moved anymore. The arrow next to it collapses and expands the bar. Double tap switches between row and list." = "Pinezka blokuje pasek w miejscu, aby nie dało się go już przesuwać. Strzałka obok zwija i rozwija pasek. Podwójne stuknięcie przełącza między wierszem a listą.";
 "Enabled" = "Włączone";
 "Pinned (lock position)" = "Przypięty (zablokuj pozycję)";
+"Growth direction" = "Kierunek rozszerzania";
+"Automatic" = "Automatycznie";
+"Right" = "W prawo";
+"Left" = "W lewo";
+"Both sides" = "W obie strony";
+"Apply growth without pinning" = "Stosuj wzrost także bez przypięcia";
 "Show pin button" = "Pokaż przycisk pinezki";
 "Show collapse button" = "Pokaż przycisk zwijania";
 "Collapsed" = "Zwinięty";
@@ -58,7 +64,7 @@
 "Free storage" = "Wolne miejsce";
 "Uptime since reboot" = "Czas pracy od restartu";
 "Thermal state" = "Stan termiczny";
-"InfoBar 1.4.0 by mathelord" = "InfoBar 1.4.0 – mathelord";
+"InfoBar 1.5.0 by mathelord" = "InfoBar 1.5.0 – mathelord";
 "Reset all settings" = "Zresetuj wszystkie ustawienia";
 "Source code on GitHub" = "Kod źródłowy na GitHubie";
 "InfoBar" = "InfoBar";

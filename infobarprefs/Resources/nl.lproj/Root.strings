@@ -2,6 +2,12 @@
 "The pin locks the bar in place so it can't be moved anymore. The arrow next to it collapses and expands the bar. Double tap switches between row and list." = "De pin vergrendelt de balk zodat deze niet meer verplaatst kan worden. De pijl ernaast klapt de balk in en uit. Dubbeltikken wisselt tussen rij en lijst.";
 "Enabled" = "Ingeschakeld";
 "Pinned (lock position)" = "Vastgezet (positie vergrendelen)";
+"Growth direction" = "Groeirichting";
+"Automatic" = "Automatisch";
+"Right" = "Naar rechts";
+"Left" = "Naar links";
+"Both sides" = "Beide kanten";
+"Apply growth without pinning" = "Ook groeien zonder vastzetten";
 "Show pin button" = "Pin-knop tonen";
 "Show collapse button" = "Inklapknop tonen";
 "Collapsed" = "Ingeklapt";
@@ -58,7 +64,7 @@
 "Free storage" = "Vrije opslagruimte";
 "Uptime since reboot" = "Uptime sinds herstart";
 "Thermal state" = "Thermische status";
-"InfoBar 1.4.0 by mathelord" = "InfoBar 1.4.0 door mathelord";
+"InfoBar 1.5.0 by mathelord" = "InfoBar 1.5.0 door mathelord";
 "Reset all settings" = "Alle instellingen resetten";
 "Source code on GitHub" = "Broncode op GitHub";
 "InfoBar" = "InfoBar";

@@ -2,6 +2,12 @@
 "The pin locks the bar in place so it can't be moved anymore. The arrow next to it collapses and expands the bar. Double tap switches between row and list." = "Il pin blocca la barra in modo che non possa più essere spostata. La freccia accanto la comprime e la espande. Il doppio tocco passa da riga a elenco.";
 "Enabled" = "Attivo";
 "Pinned (lock position)" = "Bloccata (blocca posizione)";
+"Growth direction" = "Direzione di espansione";
+"Automatic" = "Automatica";
+"Right" = "A destra";
+"Left" = "A sinistra";
+"Both sides" = "Entrambi i lati";
+"Apply growth without pinning" = "Espandi anche senza fissare";
 "Show pin button" = "Mostra pulsante pin";
 "Show collapse button" = "Mostra pulsante di compressione";
 "Collapsed" = "Compressa";
@@ -58,7 +64,7 @@
 "Free storage" = "Spazio libero";
 "Uptime since reboot" = "Tempo di attività dal riavvio";
 "Thermal state" = "Stato termico";
-"InfoBar 1.4.0 by mathelord" = "InfoBar 1.4.0 di mathelord";
+"InfoBar 1.5.0 by mathelord" = "InfoBar 1.5.0 di mathelord";
 "Reset all settings" = "Reimposta tutte le impostazioni";
 "Source code on GitHub" = "Codice sorgente su GitHub";
 "InfoBar" = "InfoBar";

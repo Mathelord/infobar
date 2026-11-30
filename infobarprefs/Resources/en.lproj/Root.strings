@@ -2,6 +2,12 @@
 "The pin locks the bar in place so it can't be moved anymore. The arrow next to it collapses and expands the bar. Double tap switches between row and list." = "The pin locks the bar in place so it can't be moved anymore. The arrow next to it collapses and expands the bar. Double tap switches between row and list.";
 "Enabled" = "Enabled";
 "Pinned (lock position)" = "Pinned (lock position)";
+"Growth direction" = "Growth direction";
+"Automatic" = "Automatic";
+"Right" = "Right";
+"Left" = "Left";
+"Both sides" = "Both sides";
+"Apply growth without pinning" = "Apply growth without pinning";
 "Show pin button" = "Show pin button";
 "Show collapse button" = "Show collapse button";
 "Collapsed" = "Collapsed";
@@ -58,7 +64,7 @@
 "Free storage" = "Free storage";
 "Uptime since reboot" = "Uptime since reboot";
 "Thermal state" = "Thermal state";
-"InfoBar 1.4.0 by mathelord" = "InfoBar 1.4.0 by mathelord";
+"InfoBar 1.5.0 by mathelord" = "InfoBar 1.5.0 by mathelord";
 "Reset all settings" = "Reset all settings";
 "Source code on GitHub" = "Source code on GitHub";
 "InfoBar" = "InfoBar";

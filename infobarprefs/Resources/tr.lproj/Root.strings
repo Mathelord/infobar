@@ -2,6 +2,12 @@
 "The pin locks the bar in place so it can't be moved anymore. The arrow next to it collapses and expands the bar. Double tap switches between row and list." = "Toplu iğne, çubuğu yerine sabitler ve artık taşınamaz. Yanındaki ok çubuğu daraltır ve genişletir. Çift dokunma satır ile liste arasında geçiş yapar.";
 "Enabled" = "Etkin";
 "Pinned (lock position)" = "Sabitlendi (konumu kilitle)";
+"Growth direction" = "Genişleme yönü";
+"Automatic" = "Otomatik";
+"Right" = "Sağa";
+"Left" = "Sola";
+"Both sides" = "Her iki yöne";
+"Apply growth without pinning" = "Sabitlemeden de genişlemeyi uygula";
 "Show pin button" = "Toplu iğne düğmesini göster";
 "Show collapse button" = "Daraltma düğmesini göster";
 "Collapsed" = "Daraltıldı";
@@ -58,7 +64,7 @@
 "Free storage" = "Boş depolama alanı";
 "Uptime since reboot" = "Yeniden başlatmadan beri çalışma süresi";
 "Thermal state" = "Termal durum";
-"InfoBar 1.4.0 by mathelord" = "InfoBar 1.4.0 · mathelord";
+"InfoBar 1.5.0 by mathelord" = "InfoBar 1.5.0 · mathelord";
 "Reset all settings" = "Tüm ayarları sıfırla";
 "Source code on GitHub" = "GitHub’daki kaynak kodu";
 "InfoBar" = "InfoBar";

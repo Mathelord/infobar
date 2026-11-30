@@ -2,6 +2,12 @@
 "The pin locks the bar in place so it can't be moved anymore. The arrow next to it collapses and expands the bar. Double tap switches between row and list." = "Der Pin fixiert die Leiste, sodass sie nicht mehr verschoben werden kann. Der Pfeil daneben klappt die Leiste ein und aus. Doppeltippen wechselt zwischen Zeile und Liste.";
 "Enabled" = "Aktiviert";
 "Pinned (lock position)" = "Angeheftet (Position sperren)";
+"Growth direction" = "Wachstumsrichtung";
+"Automatic" = "Automatisch";
+"Right" = "Nach rechts";
+"Left" = "Nach links";
+"Both sides" = "Beide Seiten";
+"Apply growth without pinning" = "Wachstum auch ohne Pin anwenden";
 "Show pin button" = "Pin-Button anzeigen";
 "Show collapse button" = "Einklapp-Button anzeigen";
 "Collapsed" = "Eingeklappt";
@@ -58,7 +64,7 @@
 "Free storage" = "Freier Speicher";
 "Uptime since reboot" = "Laufzeit seit Neustart";
 "Thermal state" = "Thermischer Zustand";
-"InfoBar 1.4.0 by mathelord" = "InfoBar 1.4.0 von mathelord";
+"InfoBar 1.5.0 by mathelord" = "InfoBar 1.5.0 von mathelord";
 "Reset all settings" = "Alle Einstellungen zurücksetzen";
 "Source code on GitHub" = "Quellcode auf GitHub";
 "InfoBar" = "InfoBar";

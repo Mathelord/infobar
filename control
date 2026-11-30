@@ -1,6 +1,6 @@
 Package: com.mathelord.infobar
 Name: InfoBar
-Version: 1.4.0
+Version: 1.5.0
 Architecture: iphoneos-arm
 Description: Movable overlay showing CPU, RAM, battery, network and system info. Pin it in place, collapse it, and configure everything in Settings.
 Maintainer: mathelord

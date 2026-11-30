@@ -57,6 +57,9 @@ static UIColor *IBColorNamed(NSString *name) {
 	if ((self = [super init])) {
 		_enabled = IBBool(d, @"enabled", YES);
 		_pinned = IBBool(d, @"pinned", NO);
+		_growthDirection = (IBGrowthDirection)IBDouble(d, @"growthDirection", IBGrowthDirectionAutomatic,
+		                                               IBGrowthDirectionAutomatic, IBGrowthDirectionBoth);
+		_applyGrowthDirectionWhenUnpinned = IBBool(d, @"applyGrowthDirectionWhenUnpinned", NO);
 		_showPinButton = IBBool(d, @"showPinButton", YES);
 		_showOnLockScreen = IBBool(d, @"showOnLockScreen", YES);
 		_hideInLandscape = IBBool(d, @"hideInLandscape", NO);

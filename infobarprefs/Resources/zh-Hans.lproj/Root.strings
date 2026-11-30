@@ -2,6 +2,12 @@
 "The pin locks the bar in place so it can't be moved anymore. The arrow next to it collapses and expands the bar. Double tap switches between row and list." = "图钉会将状态栏固定在当前位置，使其无法再移动。旁边的箭头用于折叠和展开状态栏。双击可在横排和列表之间切换。";
 "Enabled" = "已启用";
 "Pinned (lock position)" = "已固定（锁定位置）";
+"Growth direction" = "扩展方向";
+"Automatic" = "自动";
+"Right" = "向右";
+"Left" = "向左";
+"Both sides" = "两侧";
+"Apply growth without pinning" = "未固定时也应用扩展方向";
 "Show pin button" = "显示图钉按钮";
 "Show collapse button" = "显示折叠按钮";
 "Collapsed" = "已折叠";
@@ -58,7 +64,7 @@
 "Free storage" = "可用存储空间";
 "Uptime since reboot" = "自重启以来的运行时间";
 "Thermal state" = "热状态";
-"InfoBar 1.4.0 by mathelord" = "InfoBar 1.4.0，作者：mathelord";
+"InfoBar 1.5.0 by mathelord" = "InfoBar 1.5.0，作者：mathelord";
 "Reset all settings" = "重置所有设置";
 "Source code on GitHub" = "GitHub 上的源代码";
 "InfoBar" = "InfoBar";

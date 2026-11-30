@@ -2,6 +2,12 @@
 "The pin locks the bar in place so it can't be moved anymore. The arrow next to it collapses and expands the bar. Double tap switches between row and list." = "ピンを使うとバーが固定され、移動できなくなります。隣の矢印でバーを折りたたみ/展開できます。ダブルタップで横並びとリストを切り替えます。";
 "Enabled" = "有効";
 "Pinned (lock position)" = "固定（位置をロック）";
+"Growth direction" = "拡張方向";
+"Automatic" = "自動";
+"Right" = "右";
+"Left" = "左";
+"Both sides" = "両側";
+"Apply growth without pinning" = "固定せずに拡張方向を適用";
 "Show pin button" = "ピンボタンを表示";
 "Show collapse button" = "折りたたみボタンを表示";
 "Collapsed" = "折りたたみ";
@@ -58,7 +64,7 @@
 "Free storage" = "空きストレージ";
 "Uptime since reboot" = "再起動後の稼働時間";
 "Thermal state" = "熱状態";
-"InfoBar 1.4.0 by mathelord" = "InfoBar 1.4.0（作者：mathelord）";
+"InfoBar 1.5.0 by mathelord" = "InfoBar 1.5.0（作者：mathelord）";
 "Reset all settings" = "すべての設定をリセット";
 "Source code on GitHub" = "GitHubのソースコード";
 "InfoBar" = "InfoBar";

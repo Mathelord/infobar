@@ -2,6 +2,12 @@
 "The pin locks the bar in place so it can't be moved anymore. The arrow next to it collapses and expands the bar. Double tap switches between row and list." = "Булавка фиксирует панель, и её больше нельзя перемещать. Стрелка рядом сворачивает и разворачивает панель. Двойное касание переключает между строкой и списком.";
 "Enabled" = "Включено";
 "Pinned (lock position)" = "Закреплено (заблокировать положение)";
+"Growth direction" = "Направление расширения";
+"Automatic" = "Автоматически";
+"Right" = "Вправо";
+"Left" = "Влево";
+"Both sides" = "В обе стороны";
+"Apply growth without pinning" = "Применять расширение без закрепления";
 "Show pin button" = "Показывать кнопку булавки";
 "Show collapse button" = "Показывать кнопку сворачивания";
 "Collapsed" = "Свёрнуто";
@@ -58,7 +64,7 @@
 "Free storage" = "Свободное место";
 "Uptime since reboot" = "Время работы с перезагрузки";
 "Thermal state" = "Тепловое состояние";
-"InfoBar 1.4.0 by mathelord" = "InfoBar 1.4.0 от mathelord";
+"InfoBar 1.5.0 by mathelord" = "InfoBar 1.5.0 от mathelord";
 "Reset all settings" = "Сбросить все настройки";
 "Source code on GitHub" = "Исходный код на GitHub";
 "InfoBar" = "InfoBar";

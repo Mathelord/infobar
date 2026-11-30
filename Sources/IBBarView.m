@@ -4,6 +4,7 @@
 static const CGFloat kPadH = 8;
 static const CGFloat kPadV = 5;
 static const CGFloat kPinSize = 20;
+static const CGFloat kMinTextWidth = 20;
 
 @implementation IBBarView {
 	UIVisualEffectView *_blurView;
@@ -37,8 +38,8 @@ static const CGFloat kPinSize = 20;
 		[self addSubview:_tintView];
 
 		_label = [UILabel new];
-		_label.numberOfLines = 0;
-		_label.lineBreakMode = NSLineBreakByWordWrapping;
+		_label.numberOfLines = 1;
+		_label.lineBreakMode = NSLineBreakByClipping;
 		_label.userInteractionEnabled = NO;
 		[self addSubview:_label];
 
@@ -74,6 +75,8 @@ static const CGFloat kPinSize = 20;
 	_collapsed = prefs.collapsed;
 	// Always a single row when collapsed
 	_layout = _collapsed ? IBLayoutRow : prefs.layout;
+	_label.numberOfLines = self.isSingleRow ? 1 : 0;
+	_label.lineBreakMode = self.isSingleRow ? NSLineBreakByClipping : NSLineBreakByWordWrapping;
 	_showPin = prefs.showPinButton;
 	_pinButton.hidden = !_showPin;
 	// The button must stay visible while collapsed, otherwise there's no way back
@@ -132,6 +135,10 @@ static const CGFloat kPinSize = 20;
 	return _label.attributedText.length > 0;
 }
 
+- (BOOL)isSingleRow {
+	return _layout == IBLayoutRow;
+}
+
 // Space taken by the buttons next to the text
 - (CGFloat)buttonSpace {
 	NSUInteger n = [self visibleButtons].count;
@@ -140,19 +147,24 @@ static const CGFloat kPinSize = 20;
 	return n * kPinSize + 2;
 }
 
+- (CGFloat)minimumWidth {
+	if (![self hasText]) return MAX([self visibleButtons].count, 1) * kPinSize + 8;
+	return kMinTextWidth + 2 * kPadH + [self buttonSpace];
+}
+
 - (CGSize)preferredSizeForMaxWidth:(CGFloat)maxWidth {
 	NSUInteger n = [self visibleButtons].count;
 	CGFloat minH = n == 0 ? 0 : (_layout == IBLayoutList ? n * kPinSize + 6 : kPinSize + 4);
 	if (![self hasText]) {
 		// Buttons only (collapsed without values)
-		return CGSizeMake(MAX(n, 1) * kPinSize + 8, MAX(minH, kPinSize + 4));
+		return CGSizeMake([self minimumWidth], MAX(minH, kPinSize + 4));
 	}
-	CGFloat textMax = MAX(20, maxWidth - 2 * kPadH - [self buttonSpace]);
-	// Measure the way the label actually wraps so no line gets clipped
+	CGFloat horizontalSpace = 2 * kPadH + [self buttonSpace];
+	CGFloat textMax = self.isSingleRow ? CGFLOAT_MAX : MAX(kMinTextWidth, maxWidth - horizontalSpace);
 	CGSize text = [_label sizeThatFits:CGSizeMake(textMax, CGFLOAT_MAX)];
-	CGFloat w = ceil(MIN(text.width, textMax)) + 2 * kPadH + [self buttonSpace];
+	CGFloat w = ceil(MIN(text.width, textMax)) + horizontalSpace;
 	CGFloat h = MAX(ceil(text.height) + 2 * kPadV, minH);
-	return CGSizeMake(MIN(w, maxWidth), h);
+	return CGSizeMake(self.isSingleRow ? w : MIN(w, maxWidth), h);
 }
 
 - (void)layoutSubviews {

@@ -101,20 +101,21 @@ static const CGFloat kMargin = 4;
 	if (CGSizeEqualToSize(size, _lastContainerSize)) return;
 	_lastContainerSize = size;
 	// Re-apply the relative saved position after rotation / resize
-	[self layoutBarFromPrefs:YES];
+	[self layoutBarFromPrefs:YES afterDragging:NO];
 }
 
-// Positions the bar. With fromPrefs = NO the nearest edge stays put so the
-// bar doesn't jump around when it grows or shrinks.
-- (void)layoutBarFromPrefs:(BOOL)fromPrefs {
+// Positions the bar. On content updates, resize around the current horizontal anchor.
+- (void)layoutBarFromPrefs:(BOOL)fromPrefs afterDragging:(BOOL)afterDragging {
 	UIView *container = _viewController.view;
 	CGRect cb = container.bounds;
 	if (cb.size.width < 1 || cb.size.height < 1) return;
 	CGFloat W = cb.size.width, H = cb.size.height;
-	CGSize size = [_bar preferredSizeForMaxWidth:W - 2 * kMargin];
+	CGFloat maxWidth = W - 2 * kMargin;
+	CGSize size = [_bar preferredSizeForMaxWidth:maxWidth];
 	CGPoint center;
+	BOOL placeFromPrefs = fromPrefs || !_placed;
 
-	if (fromPrefs || !_placed) {
+	if (placeFromPrefs) {
 		CGPoint rel = _prefs.position;
 		if (rel.x < 0 || rel.y < 0) {
 			CGFloat top = container.safeAreaInsets.top;
@@ -130,14 +131,45 @@ static const CGFloat kMargin = 4;
 		}
 		CGPoint oc = _bar.center;
 		CGSize os = _bar.bounds.size;
-		if (oc.x < W / 3) center.x = oc.x - os.width / 2 + size.width / 2;
-		else if (oc.x > W * 2 / 3) center.x = oc.x + os.width / 2 - size.width / 2;
-		else center.x = oc.x;
+		BOOL applyGrowthDirection = _bar.isPinned || _prefs.applyGrowthDirectionWhenUnpinned;
+		IBGrowthDirection direction = applyGrowthDirection ? _prefs.growthDirection : IBGrowthDirectionAutomatic;
+		CGFloat anchorFraction = 0.5;
+		switch (direction) {
+			case IBGrowthDirectionAutomatic:
+				if (oc.x < W / 3) anchorFraction = 0;
+				else if (oc.x > W * 2 / 3) anchorFraction = 1;
+				break;
+			case IBGrowthDirectionRight:
+				anchorFraction = 0;
+				break;
+			case IBGrowthDirectionLeft:
+				anchorFraction = 1;
+				break;
+			case IBGrowthDirectionBoth:
+				break;
+		}
+		CGFloat anchorX = oc.x + (anchorFraction - 0.5) * os.width;
+		if (!_bar.isSingleRow && direction != IBGrowthDirectionAutomatic) {
+			CGFloat availableWidth = maxWidth;
+			if (anchorFraction < 1) availableWidth = MIN(availableWidth, (W - kMargin - anchorX) / (1 - anchorFraction));
+			if (anchorFraction > 0) availableWidth = MIN(availableWidth, (anchorX - kMargin) / anchorFraction);
+			CGFloat anchoredWidth = MIN(maxWidth, MAX(availableWidth, [_bar minimumWidth]));
+			if (size.width > anchoredWidth) {
+				CGSize wrappedSize = [_bar preferredSizeForMaxWidth:anchoredWidth];
+				if (wrappedSize.height <= H - 2 * kMargin) size = wrappedSize;
+			}
+		}
+		center.x = anchorX + (0.5 - anchorFraction) * size.width;
 		if (oc.y > H * 2 / 3) center.y = oc.y + os.height / 2 - size.height / 2;
 		else center.y = oc.y - os.height / 2 + size.height / 2;
 	}
 
-	center.x = MIN(MAX(center.x, kMargin + size.width / 2), W - kMargin - size.width / 2);
+	if (!_bar.isSingleRow || placeFromPrefs || afterDragging) {
+		// An oversized row can be dragged between its two screen-aligned ends.
+		CGFloat leadingCenter = kMargin + size.width / 2;
+		CGFloat trailingCenter = W - kMargin - size.width / 2;
+		center.x = MIN(MAX(center.x, MIN(leadingCenter, trailingCenter)), MAX(leadingCenter, trailingCenter));
+	}
 	center.y = MIN(MAX(center.y, kMargin + size.height / 2), H - kMargin - size.height / 2);
 	_bar.bounds = CGRectMake(0, 0, size.width, size.height);
 	_bar.center = center;
@@ -147,7 +179,7 @@ static const CGFloat kMargin = 4;
 	[IBPrefs setValue:nil forKey:@"posX"];
 	[IBPrefs setValue:nil forKey:@"posY"];
 	_prefs = [IBPrefs load];
-	[UIView animateWithDuration:0.25 animations:^{ [self layoutBarFromPrefs:YES]; }];
+	[UIView animateWithDuration:0.25 animations:^{ [self layoutBarFromPrefs:YES afterDragging:NO]; }];
 }
 
 #pragma mark Preferences & visibility
@@ -218,11 +250,11 @@ static const CGFloat kMargin = 4;
 				// Animate collapsing / expanding
 				self->_animateNextLayout = NO;
 				[UIView animateWithDuration:0.25 delay:0 usingSpringWithDamping:0.85 initialSpringVelocity:0 options:UIViewAnimationOptionBeginFromCurrentState animations:^{
-					[self layoutBarFromPrefs:NO];
+					[self layoutBarFromPrefs:NO afterDragging:NO];
 					[self->_bar layoutIfNeeded];
 				} completion:nil];
 			} else {
-				[self layoutBarFromPrefs:NO];
+				[self layoutBarFromPrefs:NO afterDragging:NO];
 			}
 			// Preferences changed while measuring
 			if (self->_tickPending) {
@@ -241,7 +273,7 @@ static const CGFloat kMargin = 4;
 }
 
 - (void)barViewDidFinishDragging:(IBBarView *)bar {
-	[UIView animateWithDuration:0.2 animations:^{ [self layoutBarFromPrefs:NO]; }];
+	[UIView animateWithDuration:0.2 animations:^{ [self layoutBarFromPrefs:NO afterDragging:YES]; }];
 	CGSize size = _viewController.view.bounds.size;
 	if (size.width < 1 || size.height < 1) return;
 	[IBPrefs setValue:@(bar.center.x / size.width) forKey:@"posX"];

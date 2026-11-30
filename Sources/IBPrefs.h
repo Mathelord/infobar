@@ -11,6 +11,13 @@ typedef NS_ENUM(NSInteger, IBLayout) {
 	IBLayoutList = 1, // one value per line
 };
 
+typedef NS_ENUM(NSInteger, IBGrowthDirection) {
+	IBGrowthDirectionAutomatic = 0,
+	IBGrowthDirectionRight = 1,
+	IBGrowthDirectionLeft = 2,
+	IBGrowthDirectionBoth = 3,
+};
+
 typedef NS_ENUM(NSInteger, IBCollapsedMode) {
 	IBCollapsedModeSummary = 0, // CPU, RAM, battery in %
 	IBCollapsedModeButtons = 1, // buttons only
@@ -24,6 +31,8 @@ typedef NS_ENUM(NSInteger, IBCollapsedMode) {
 // General
 @property (nonatomic, readonly) BOOL enabled;
 @property (nonatomic, readonly) BOOL pinned;
+@property (nonatomic, readonly) IBGrowthDirection growthDirection;
+@property (nonatomic, readonly) BOOL applyGrowthDirectionWhenUnpinned;
 @property (nonatomic, readonly) BOOL showPinButton;
 @property (nonatomic, readonly) BOOL showOnLockScreen;
 @property (nonatomic, readonly) BOOL hideInLandscape;
